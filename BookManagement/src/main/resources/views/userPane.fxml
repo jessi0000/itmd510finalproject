@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="huang.bookmanagement.controllers.UserController">
+
+    <children>
+        <VBox fx:id="userPaneRoot" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <BorderPane fx:id="topBar" prefHeight="60.0" style="-fx-background-color: #2c3e50;">
+                <left>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label style="-fx-font-size: 24px; -fx-text-fill: white;" text="📚" />
+                        <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Welcome, User!" />
+                    </HBox>
+                </left>
+                <right>
+                    <HBox>
+                        <children>
+                            <Button fx:id="logoutButton" alignment="CENTER" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20 8 20;" text="Logout" />
+                        </children>
+                        <padding>
+                            <Insets top="10.0" />
+                        </padding>
+                    </HBox>
+                </right>
+                <padding>
+                    <Insets left="20.0" right="20.0" />
+                </padding>
+            </BorderPane>
+
+            <SplitPane dividerPositions="0.2, 0.8" VBox.vgrow="ALWAYS">
+                <VBox fx:id="navPane" minWidth="180.0" prefWidth="180.0" style="-fx-background-color: #34495e;">
+                    <padding>
+                        <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
+                    </padding>
+                    <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" text="Navigation" />
+                    <Button fx:id="viewMyBooksBtn" maxWidth="Infinity" onAction="#switchToMyBooksView" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-padding: 10 15 10 15; -fx-background-radius: 5;" text="My Books">
+                        <graphic>
+                            <Label style="-fx-font-size: 14px;" text="📖" />
+                        </graphic>
+                    </Button>
+                    <Button fx:id="viewAvailableBooksBtn" maxWidth="Infinity" onAction="#switchToAvailableBooksView" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-padding: 10 15 10 15; -fx-background-radius: 5; -fx-margin-top: 10;" text="Available Books">
+                        <graphic>
+                            <Label style="-fx-font-size: 14px;" text="🔍" />
+                        </graphic>
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                    </Button>
+                    <Separator style="-fx-background-color: #7f8c8d; -fx-padding: 20 0 10 0;">
+                        <VBox.margin>
+                            <Insets bottom="10.0" top="20.0" />
+                        </VBox.margin>
+                    </Separator>
+                    <Region VBox.vgrow="ALWAYS" />
+                    <VBox managed="false" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 5; -fx-padding: 10;" visible="false">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="User Info:" />
+                        <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;" text="Type: Regular" />
+                        <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 11px;" text="Borrowed: 0 books" />
+                    </VBox>
+                </VBox>
+                <ScrollPane fx:id="contentScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+                    <VBox fx:id="contentArea" alignment="TOP_CENTER" spacing="10.0">
+                        <padding>
+                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+                        <Label style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" text="Select an option from the left panel." />
+                    </VBox>
+                </ScrollPane>
+                <VBox fx:id="actionPane" minWidth="180.0" prefWidth="180.0" style="-fx-background-color: #ecf0f1;">
+                    <padding>
+                        <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
+                    </padding>
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" text="Actions" />
+                    <Button fx:id="dynamicActionButton" disable="true" maxWidth="Infinity" onAction="#handleDynamicAction" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 0 12 0; -fx-background-radius: 5;" text="Action" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <VBox style="-fx-background-color: #3498db; -fx-background-radius: 5; -fx-padding: 10;">
+                        <Label style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="System Status" />
+                        <Label style="-fx-text-fill: white; -fx-font-size: 11px;" text="✅ All systems operational" />
+                    </VBox>
+                </VBox>
+            </SplitPane>
+        </VBox>
+    </children>
+</AnchorPane>

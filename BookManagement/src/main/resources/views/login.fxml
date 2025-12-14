@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="loginPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="huang.bookmanagement.controllers.LoginController">
+    <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <Label text="Book Management System">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="by Jinming Huang" />
+        <!--login part-->
+        <VBox spacing="10.0" style="-fx-alignment: center;">
+            <padding>
+                <Insets left="30" right="30" />
+            </padding>
+            <HBox prefHeight="0.0" prefWidth="539.0" spacing="15.0" style="-fx-alignment: center;">
+                <Label text="Username:" />
+                <TextField fx:id="usernameField" prefWidth="250.0" promptText="Enter username" style="-fx-alignment: center;" />
+            </HBox>
+            <HBox prefHeight="0.0" prefWidth="539.0" spacing="15.0" style="-fx-alignment: center;">
+                <Label text="Password:" />
+                <PasswordField fx:id="passwordField" prefWidth="250.0" promptText="Enter password" style="-fx-alignment: center;">
+                    <opaqueInsets>
+                        <Insets />
+                    </opaqueInsets>
+                </PasswordField>
+            </HBox>
+        </VBox>
+        <HBox spacing="15.0" style="-fx-alignment: center;">
+            <!--button part-->
+            <Button mnemonicParsing="false" fx:id="login_b" onAction="#handleLogin" text="Login" />
+            <Button mnemonicParsing="false" fx:id="register_b" onAction="#handleRegister" text="Register" />
+            <Button mnemonicParsing="false" fx:id="exit_b" onAction="#handleExit" text="Quit" />
+        </HBox>
+    </VBox>
+</AnchorPane>
